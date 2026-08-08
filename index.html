@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Chanda — A Little Letter</title>
+
+<!-- Vintage-feeling fonts. If these fail to load, the CSS fallback stack
+     (Georgia / cursive) keeps the page looking intentional. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient floating dust / petals, filled in by script.js -->
+  <div class="floating-particles" id="particles" aria-hidden="true"></div>
+
+  <main class="desk">
+
+    <!-- ===================== THE LETTER ===================== -->
+    <section class="letter-wrap" id="letterWrap">
+
+      <!-- stacked paper behind the main sheet, for a "pile of pages" feel -->
+      <div class="paper-shadow paper-shadow--back" aria-hidden="true"></div>
+      <div class="paper-shadow paper-shadow--mid" aria-hidden="true"></div>
+
+      <article class="letter" id="letter">
+
+        <!-- little wax-seal ornament -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" class="seal-outer"></circle>
+            <circle cx="50" cy="50" r="34" class="seal-inner"></circle>
+            <text x="50" y="60" text-anchor="middle" class="seal-letter">M</text>
+          </svg>
+        </div>
+
+        <!-- corner ornaments -->
+        <svg class="corner corner--tl" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M2 2 C 20 6, 6 20, 2 2 Z M10 4 Q 40 10 46 40" class="corner-line"/>
+          <circle cx="46" cy="40" r="2.5" class="corner-dot"/>
+        </svg>
+        <svg class="corner corner--br" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M78 78 C 60 74, 74 60, 78 78 Z M70 76 Q 40 70 34 40" class="corner-line"/>
+          <circle cx="34" cy="40" r="2.5" class="corner-dot"/>
+        </svg>
+
+        <header class="letter-head">
+          <p class="letter-date">8&nbsp;·&nbsp;8&nbsp;·&nbsp;2026</p>
+          <div class="flourish" aria-hidden="true">
+            <svg viewBox="0 0 200 20"><path d="M0 10 C 40 -6, 70 24, 100 10 S 160 -6, 200 10" /></svg>
+          </div>
+          <h1 class="letter-greeting">To my Chanda,</h1>
+        </header>
+
+        <div class="letter-body">
+          <p>you're like a sunshine for my life. the one jis se me kbhi bhi kuch bhi share krsakti hu, the one jispr mujhe poora bharosa h k ye mujhe akela nhi choregy&hellip; you're the sweetest and most beautiful part of my life and I love you so muchhhh..</p>
+
+          <p>you're my answered prayer and the cutestttt cutiee patootie sii blessing of my lifee..</p>
+
+          <p>And im really sorry itna late bhejne k liye or sorrry letter ko digital way se replace krne k lie but i promise agr zindagi rahi to pakka jb bhi hum milenge me ye sb aapko ache se vintage theme me letters likh kr dungy inshaAllah..</p>
+
+          <p>here is choti si dua for you &lt;3</p>
+
+          <p>Allah taala hamesha aapko khush rakhe, hasta muskurata rakhe (ofc mere saath) or kbhi bhi koi gham aapke qareeb se bhi na guzre&hellip;</p>
+
+          <p>Allah taala hamesha har 1 ko aap k saath narmi se or bohottt ache sulook se pesh aane ki taufeeq de or kbhi bhi koi aap pr chillae (mere ilawa) to mjhe btana me gala maror dungy..</p>
+
+          <p>Allah taala aap se dher saara deen ka kaam len or aap ko dunya o akhirat me kamyab karen or aapke parents k liye aapko fakhar ka baais banae.</p>
+
+          <p class="letter-ameen">ameen summa ameen Allahuma ameen</p>
+
+          <p class="letter-buildup">okay one last thing&hellip;</p>
+          <p class="letter-buildup">aaj me finally apse keh hi deti hu&hellip;</p>
+          <p class="letter-buildup">chalo ji aaj saaf saaf kehti hu&hellip;</p>
+          <p class="letter-buildup">itni si baat hai&hellip;</p>
+
+          <p class="letter-final">hame tumse pyaar h!!!</p>
+        </div>
+
+        <div class="flourish flourish--end" aria-hidden="true">
+          <svg viewBox="0 0 200 20"><path d="M0 10 C 40 -6, 70 24, 100 10 S 160 -6, 200 10" /></svg>
+        </div>
+
+      </article>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <p class="footer-credit">made by manal for her madaam!!</p>
+      <button class="footer-secret" id="learnMoreBtn" type="button" aria-haspopup="dialog" aria-controls="secretModal">
+        learn more <span class="footer-secret__heart">&hearts;</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- ===================== HIDDEN MODAL ===================== -->
+  <div class="modal-overlay" id="modalOverlay" role="presentation">
+    <div class="modal-card" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle">
+
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close">&times;</button>
+
+      <div class="modal-scroll">
+
+        <div class="modal-seal" aria-hidden="true">&hearts;</div>
+
+        <p class="modal-eyebrow" id="secretModalTitle">a little secret, just for you</p>
+
+        <div class="modal-body">
+          <p>1 baar aapne mujhse poocha tha k why will i choose you everytime ya kuch is type ka tha i dont remember exact wordings or mene kha tha k me kuch bna rhi hu usme iska answer dungy..</p>
+
+          <p>so here's your answer.</p>
+
+          <p class="highlight">NO ONE can be you for me.</p>
+
+          <p>koi aap ki tarah kese hoskta h?</p>
+
+          <p class="highlight">you're my fav human being..</p>
+
+          <p>aap k andar woh saari qualities h jo 1 insaan apne bestfriend me dekhna chahta h ya km se kam me to yehi sb chahti thi and you're totally 10/10 for me..</p>
+
+          <p>YK meri bestfriend ko lekr itni demands thi Allah taala se k i feel like Allah taala ne aapko mere liye customize kr k bnaya h..</p>
+
+          <p>the way you give me reassurance each and everytime&hellip;</p>
+
+          <p>the way aap hamesha mujhe smjhti hain..</p>
+
+          <p>usdin itni badtameezi k baad bhi aapne mujhse kuch nhi kaha..</p>
+
+          <p>kuch din pehle jb me bohott zyada ajeeb si hogyi thi yk baar baar apse larai bhi kr rhi thi tajweed walon ko lekr or batmeezi bhi ki thi..</p>
+
+          <p>tb aap roz taqreeban mujhe reassurance deti thi, roz smjhati thi and i justt love that wayy...</p>
+
+          <p>aap har waqt compromise krn k liye tayr hoti hain&hellip;</p>
+
+          <p class="highlight">you're the perfecttttt bestfriend in this worldddd..</p>
+
+          <p>Allahumma barik and Alhumdulilahhh&hellip;</p>
+
+          <p>never ever think k me aapko replace krskti hu.</p>
+
+          <p class="highlight">aap irreplaceable hain meri life me.</p>
+
+          <p>agr Allah na kre kuch hogya hamari dosti ko tb bhi me koi or bestfriend nhi bnaungy.</p>
+
+          <p class="highlight">you're first and last for me!!</p>
+
+          <p>but inshaAllah kuch bhi nhi hoga and hum hameha itne ache dost hi rahenge&hellip;</p>
+
+          <p class="highlight highlight--final">jannat tkkk inshaAllah.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
