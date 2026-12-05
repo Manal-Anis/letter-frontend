@@ -712,3 +712,11 @@ body{
   .letter-tab{ font-size: 1.5rem; }
   .hate-line{ letter-spacing: 0.03em; }
 }
+
+/* =====================================================
+   13. SONG LINES — keep the line breaks exactly as typed
+   ===================================================== */
+.letter-body .letter-song__lines{
+  white-space: pre-line;   /* each new line you type in index.html stays a new line */
+  line-height: 1.9;
+}
