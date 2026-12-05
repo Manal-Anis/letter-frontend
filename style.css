@@ -477,3 +477,238 @@ body{
     transition-duration: 0.001ms !important;
   }
 }
+
+/* =====================================================
+   10. LETTER SWITCHER (Letter 1 / Letter 2)
+   ===================================================== */
+.letter[hidden]{ display: none; }
+
+.letter-tabs{
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 34px;
+}
+
+.letter-tabs__dot{ color: var(--gold-soft); font-size: 0.8rem; }
+
+.letter-tab{
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  position: relative;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.letter-tab::after{
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 1px;
+  background: var(--rose);
+  transform: scaleX(0);
+  transition: transform 0.35s ease;
+}
+.letter-tab:hover{ color: var(--rose); transform: translateY(-1px); }
+.letter-tab.is-active{ color: var(--coffee-dark); }
+.letter-tab.is-active::after{ transform: scaleX(1); }
+
+/* =====================================================
+   11. LETTER 2 — date row, gift box, extra text styles
+   ===================================================== */
+.date-row{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.date-row .letter-date{ margin: 0; }
+
+.gift-btn{
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+  animation: gift-wiggle 4.5s ease-in-out 2s infinite;
+  filter: drop-shadow(0 2px 3px rgba(46,31,22,0.25));
+  transition: transform 0.3s ease;
+}
+.gift-btn:hover,
+.gift-btn:focus-visible{ animation: none; transform: scale(1.18) rotate(-6deg); }
+.gift-btn svg{ width: 100%; height: 100%; display: block; }
+.gift-box{ fill: var(--rose); }
+.gift-lid{ fill: #a56a6a; }
+.gift-ribbon{ fill: var(--gold); }
+.gift-bow{ fill: var(--gold); stroke: #8f7230; stroke-width: 1; }
+
+@keyframes gift-wiggle{
+  0%, 82%, 100%{ transform: rotate(0); }
+  86%{ transform: rotate(-9deg); }
+  90%{ transform: rotate(8deg); }
+  94%{ transform: rotate(-5deg); }
+  97%{ transform: rotate(3deg); }
+}
+
+.angry{ color: #9c2a2a; font-weight: 600; letter-spacing: 0.04em; }
+.sorry{ color: var(--rose); font-weight: 600; letter-spacing: 0.04em; }
+
+.letter-body .letter-luck{
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin: 30px 0;
+}
+
+.letter-song{
+  margin: 18px 0 0;
+  padding: 18px 10px 4px;
+  text-align: center;
+  border: none;
+}
+.letter-body .letter-song__lines{
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  color: var(--coffee-dark);
+  margin: 0 0 10px;
+}
+.letter-song__heart{ display: inline-block; font-size: 1.6rem; animation: heart-beat 1.8s ease-in-out infinite; }
+@keyframes heart-beat{
+  0%, 100%{ transform: scale(1); }
+  14%{ transform: scale(1.18); }
+  28%{ transform: scale(1); }
+  42%{ transform: scale(1.12); }
+}
+
+/* =====================================================
+   12. GIFT SURPRISE — "I HATE YOU CHURAIL" overlay
+   ===================================================== */
+.hate-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #3b030a 0%, #160106 55%, #050001 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.hate-overlay.is-open{ opacity: 1; visibility: visible; }
+
+.hate-close{
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 60, 70, 0.5);
+  background: rgba(0,0,0,0.45);
+  color: #ff4a55;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.hate-close:hover{ background: #ff1e2d; color: #000; transform: rotate(90deg); }
+
+/* falling hearts layer */
+.hate-hearts{ position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+
+.hate-heart{
+  position: absolute;
+  top: -12vh;
+  line-height: 1;
+  animation-name: heart-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes heart-fall{
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(calc(var(--sway) * 1),  32vh, 0) rotate(calc(var(--spin) * 0.25)); }
+  50%  { transform: translate3d(calc(var(--sway) * -1), 64vh, 0) rotate(calc(var(--spin) * 0.5)); }
+  75%  { transform: translate3d(calc(var(--sway) * 1),  96vh, 0) rotate(calc(var(--spin) * 0.75)); }
+  100% { transform: translate3d(0, 128vh, 0) rotate(var(--spin)); }
+}
+
+/* big animated text */
+.hate-stage{ position: relative; z-index: 3; text-align: center; padding: 0 16px; }
+
+.hate-text{
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.hate-line{
+  display: block;
+  font-size: clamp(2.2rem, 9.5vw, 6.2rem);
+  letter-spacing: 0.06em;
+}
+.hate-line + .hate-line{
+  font-size: clamp(2.8rem, 13vw, 8.6rem);
+  margin-top: 0.1em;
+}
+
+.hate-letter{
+  display: inline-block;
+  opacity: 0;
+  color: #ff1e2d;
+  -webkit-text-stroke: 1px #000;
+  animation:
+    hate-letter-in 0.8s cubic-bezier(.2, 1.5, .4, 1) forwards,
+    hate-flip 2.4s ease-in-out infinite;
+  animation-delay:
+    calc(var(--i) * 0.09s + 0.4s),
+    calc(var(--i) * 0.09s + 1.6s + var(--off, 0s));
+}
+.hate-letter:nth-child(even){ --off: 1.2s; }
+.hate-space{ display: inline-block; width: 0.35em; }
+
+@keyframes hate-letter-in{
+  0%  { opacity: 0; transform: translateY(-80px) scale(1.8) rotate(-12deg); filter: blur(10px); }
+  100%{ opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0); }
+}
+@keyframes hate-flip{
+  0%, 100%{
+    color: #ff1e2d;
+    -webkit-text-stroke: 1px #000;
+    text-shadow: 0 0 22px rgba(255, 30, 45, 0.75), 0 4px 0 #000;
+  }
+  50%{
+    color: #000;
+    -webkit-text-stroke: 2px #ff1e2d;
+    text-shadow: 0 0 16px rgba(255, 30, 45, 0.9);
+  }
+}
+
+/* whole text gently throbs once everything has landed */
+.hate-text{ animation: hate-throb 3.2s ease-in-out 2.6s infinite; }
+@keyframes hate-throb{
+  0%, 100%{ transform: scale(1); }
+  50%{ transform: scale(1.035); }
+}
+
+@media (max-width: 640px){
+  .letter-tab{ font-size: 1.5rem; }
+  .hate-line{ letter-spacing: 0.03em; }
+}
