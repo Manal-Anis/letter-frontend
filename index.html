@@ -20,14 +20,22 @@
 
   <main class="desk">
 
-    <!-- ===================== THE LETTER ===================== -->
+    <!-- ===================== LETTER SWITCHER ===================== -->
+    <nav class="letter-tabs" aria-label="Choose a letter">
+      <button class="letter-tab is-active" type="button" data-target="1" aria-pressed="true">Letter 1</button>
+      <span class="letter-tabs__dot" aria-hidden="true">&#10022;</span>
+      <button class="letter-tab" type="button" data-target="2" aria-pressed="false">Letter 2</button>
+    </nav>
+
+    <!-- ===================== THE LETTERS ===================== -->
     <section class="letter-wrap" id="letterWrap">
 
       <!-- stacked paper behind the main sheet, for a "pile of pages" feel -->
       <div class="paper-shadow paper-shadow--back" aria-hidden="true"></div>
       <div class="paper-shadow paper-shadow--mid" aria-hidden="true"></div>
 
-      <article class="letter" id="letter">
+      <!-- ---------- LETTER 1 ---------- -->
+      <article class="letter" id="letter1" data-letter="1">
 
         <!-- little wax-seal ornament -->
         <div class="wax-seal" aria-hidden="true">
@@ -79,6 +87,77 @@
           <p class="letter-buildup">itni si baat hai&hellip;</p>
 
           <p class="letter-final">hame tumse pyaar h!!!</p>
+        </div>
+
+        <div class="flourish flourish--end" aria-hidden="true">
+          <svg viewBox="0 0 200 20"><path d="M0 10 C 40 -6, 70 24, 100 10 S 160 -6, 200 10" /></svg>
+        </div>
+
+            </article>
+
+      <!-- ---------- LETTER 2 ---------- -->
+      <article class="letter" id="letter2" data-letter="2" hidden>
+
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" class="seal-outer"></circle>
+            <circle cx="50" cy="50" r="34" class="seal-inner"></circle>
+            <text x="50" y="60" text-anchor="middle" class="seal-letter">M</text>
+          </svg>
+        </div>
+
+        <svg class="corner corner--tl" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M2 2 C 20 6, 6 20, 2 2 Z M10 4 Q 40 10 46 40" class="corner-line"/>
+          <circle cx="46" cy="40" r="2.5" class="corner-dot"/>
+        </svg>
+        <svg class="corner corner--br" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M78 78 C 60 74, 74 60, 78 78 Z M70 76 Q 40 70 34 40" class="corner-line"/>
+          <circle cx="34" cy="40" r="2.5" class="corner-dot"/>
+        </svg>
+
+        <header class="letter-head">
+          <!-- date + tiny gift box (the gift box is the only way to open the surprise) -->
+          <div class="date-row">
+            <p class="letter-date">5&nbsp;·&nbsp;12&nbsp;·&nbsp;2026</p>
+            <button class="gift-btn" id="giftBtn" type="button" aria-label="A little gift" aria-haspopup="dialog" aria-controls="hateOverlay">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect class="gift-box" x="8" y="22" width="32" height="20" rx="2"/>
+                <rect class="gift-lid" x="5" y="15" width="38" height="9" rx="2"/>
+                <rect class="gift-ribbon" x="21" y="15" width="6" height="27"/>
+                <path class="gift-bow" d="M24 15 C 14 3, 6 12, 24 15 C 42 12, 34 3, 24 15 Z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flourish" aria-hidden="true">
+            <svg viewBox="0 0 200 20"><path d="M0 10 C 40 -6, 70 24, 100 10 S 160 -6, 200 10" /></svg>
+          </div>
+          <h2 class="letter-greeting">To my Chanda,</h2>
+        </header>
+
+        <div class="letter-body">
+          <p>so finally aaj me aapko 2nd letter likh rhi hu..heheh..</p>
+
+          <p>soo yupps jese jese time guzarta jarha h aap mere sar pr mazeed sawar hoti jarhi hain aap se muhabbat mazeed barhti jaarhi h aapki qadar bhi mazeed hoti jaarhi h or most importantly aapki harkaton pr gussa bhi mazeed aata jaata h hehehe..</p>
+
+          <p>and yesss most importantlyy aapki precious souls or online aapion or old friends se jealousy bhi brhti jerhi h huhhh <span class="angry">I HATE THEM</span>.......</p>
+
+          <p>khair aaj k lie jitna sorry bolun utna kam h <span class="sorry">I'M SO SORRY</span> me kaafi gussa hogyi aaj kaafi badtameezi bhi krdi or kaafi hurt bhi krdia mene aapko maazrat khwa hu me aapse bohot sharminda bhi or ye letter as a compensation bhi smjhskti hain aap...</p>
+
+          <p>basically mera surprise 1 vn tha but yk meri ulti seedhi harkaten or aaj mujhe waqt nhi mila record krne ka isliye mene isi letter me aap k liye 2 gift rkhdie like 1 ye letter or doosre gift is again hidden hehehe..dhunde usse</p>
+
+          <p class="letter-luck">BEST OF LUCK</p>
+
+          <p>ptanhi hum kb milenge real life me kb me aapko zor se hug kr skungy aapko real me chamaat maar sakungy or kbbb me aapke phoen se sb k chats prh skungy ufff....but Alhumdulillah itna to yaqeen h k agr yahan zaalim samaaj ne hame milne nhi dia to insha Allah jannt me zaroor milenge or saath Allah taala or nabi paak S.A.W ka deedar krenge insha Allah ameen summa ameen Allahumma ameen!</p>
+
+          <p>khair in the end I want to say</p>
+
+          <!-- Song lines go here: paste them between the <br> tags yourself. -->
+          <blockquote class="letter-song">
+            <p class="letter-song__lines">
+              <!-- PASTE YOUR LINES HERE, one per line, separated by <br> -->
+            </p>
+            <span class="letter-song__heart" aria-hidden="true">&#10084;&#65039;</span>
+          </blockquote>
         </div>
 
         <div class="flourish flourish--end" aria-hidden="true">
@@ -155,6 +234,18 @@
         </div>
 
       </div>
+    </div>
+  </div>
+
+  <!-- ===================== GIFT SURPRISE (Letter 2) ===================== -->
+  <div class="hate-overlay" id="hateOverlay" role="dialog" aria-modal="true" aria-label="A little surprise">
+    <button class="hate-close" id="hateCloseBtn" type="button" aria-label="Close">&times;</button>
+    <div class="hate-hearts" id="hateHearts" aria-hidden="true"></div>
+    <div class="hate-stage">
+      <h2 class="hate-text" id="hateText">
+        <span class="hate-line">I HATE YOU</span>
+        <span class="hate-line">CHURAIL</span>
+      </h2>
     </div>
   </div>
 
